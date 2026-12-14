@@ -5,10 +5,16 @@ model to predict a new record. Choose the target and input columns in the Tkinte
 app. The project uses pandas and scikit-learn, with optional PostgreSQL history and
 an optional local Ollama explanation and evaluation workflow.
 
+## Desktop demo
 
-The AI Grade Predictor is a Python desktop app that turns spreadsheet data into a reusable prediction model. Users can import an Excel or CSV file, choose the target and input columns, and use the trained model to make predictions for new records. The interface uses Tkinter, while pandas and scikit-learn handle data preparation, training, and evaluation.
+![Animated walkthrough of the Grade Predictor loading a sample CSV, comparing three models, reviewing held-out errors, and predicting a test mark.](docs/grade-predictor-demo.gif)
 
-The app can compare three models using cross-validation and report how the selected model performs on held-out data. The app also supports optional PostgreSQL storage for training runs, predictions, fitted models, and evaluation results. With Ollama enabled, a local language model explains individual predictions, and an automated judge scores those explanations on four criteria. A synthetic sample dataset is included so anyone can try training and prediction right away.
+The walkthrough uses the bundled [synthetic sample](examples/demo_grades.csv).
+It compares a mean baseline, decision tree, and random forest on training rows,
+then shows test error on 16 held-out rows. The final step predicts a mark for
+8 hours of sleep and 4 hours of study. Follow the [quick start](#quick-start)
+to reproduce the demo. You can run this flow with just Python and Tkinter
+plus the project dependencies.
 
 ## Quick start
 
@@ -28,7 +34,9 @@ place of the first two lines.
 
 1. Open `examples/demo_grades.csv`. It contains synthetic data for trying the app.
 2. Select **Mark on Test** as the target and **Hours of Sleep** and **Hours studied**
-   as inputs. Select **Regression** and click **Train and evaluate**.
+   as inputs. Select **Regression**, check **Compare models using training-set
+   cross-validation**, and click **Train and evaluate**. Click **View model
+   comparison** to see the cross-validation scores.
 3. Open **Predict a new record** and try 8 hours of sleep and 4 hours of study.
 
 The app also accepts your own CSV, XLSX or XLS file. Use synthetic or anonymized
